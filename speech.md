@@ -6,9 +6,9 @@
 
 ## Ansible 是什麼？
 
-Ansible 是由紅帽公司推出的<ruby>設定管理<rp>(</rp><rt>configuration management</rt><rp>)</rp></ruby>工具，它可以用來自動化服務、網路設備甚至是雲端基礎建設的設定與部署。
+Ansible 是由紅帽公司推出的<ruby>設定管理<rp>(</rp><rt>configuration management</rt><rp>)</rp></ruby>工具，它可以用來進行服務、網路設備甚至是雲端基礎建設的部署、設定跟維運。
 
-在本次分享中，我們拿 Ansible 來設定 KDE 桌面環境，這樣做的好處是即使未來重新安裝系統或更換電腦，也能快速還原我們桌面環境的偏好設定。
+在本次分享中，我們拿 Ansible 來進行 KDE 桌面環境的設定，這樣做的好處是即使未來重新安裝系統或更換電腦，也能快速地還原你桌面環境的各種偏好設定，減少重新設定環境的所需時間。
 
 ## 為什麼要使用 Ansible？
 
