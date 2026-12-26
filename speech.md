@@ -38,7 +38,7 @@ Managed node 也可以同時兼任 control node，這樣就可以在同一台主
 
 其次，managed node 受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>）必須要能夠被 control node 控制節點連入（通常是透過 SSH 連線，但是也可以同一台電腦兼任兩個角色自己設定自己）
 
-如果你的設定涉及到需要受管節點系統管理權限的操作，你必須確保 control node 可以透過 sudo 或其他方式取得受管節點的系統管理權限。
+如果你的設定涉及到需要受管節點系統管理權限的操作，你必須有受管節點的系統管理權限。
 
 ## 設計 inventory 設備清單
 
