@@ -1,0 +1,7 @@
+# Copyright 2026 林博仁(Buo-ren Lin) <buo.ren.lin@gmail.com>
+# SPDX-License-Identifier: CC-BY-SA-4.0+
+- name: 確保 Ansible 的受管節點(managed node)都是可存取的
+  hosts: all
+  tasks:
+    - name: 確保 Ansible 的受管節點都是可存取的
+      ansible.builtin.ping:
