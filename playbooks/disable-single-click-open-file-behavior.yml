@@ -1,0 +1,12 @@
+# Copyright 2026 林博仁(Buo-ren Lin) <buo.ren.lin@gmail.com>
+# SPDX-License-Identifier: CC-BY-SA-4.0+
+- name: 禁用 KDE 單擊滑鼠主要按鍵會開啟檔案之行為
+  hosts: all
+  tasks:
+    - name: 禁用 KDE 單擊滑鼠主要按鍵會開啟檔案之行為
+      community.general.kdeconfig:
+        path: ~/.config/kdeglobals
+        values:
+          - group: KDE
+            key: SingleClick
+            bool_value: false

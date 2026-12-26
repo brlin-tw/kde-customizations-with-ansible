@@ -231,7 +231,22 @@ kde-customization-demo | SUCCESS => {
 
 ---
 
-## 範例：客製檔案開啟操作滑鼠觸發行為
+## 範例：禁用 KDE 單擊滑鼠主要按鍵會開啟檔案之行為
+
+```yaml
+- name: 禁用 KDE 單擊滑鼠主要按鍵會開啟檔案之行為
+  hosts: all
+  tasks:
+    - name: 禁用 KDE 單擊滑鼠主要按鍵會開啟檔案之行為
+      community.general.kdeconfig:
+        path: ~/.config/kdeglobals
+        values:
+          - group: KDE
+            key: SingleClick
+            bool_value: false
+```
+
+[community.general.kdeconfig module – Manage KDE configuration files — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/community/general/kdeconfig_module.html)
 
 ---
 
