@@ -30,19 +30,19 @@ Ansible 是由紅帽公司推出的<ruby>設定管理<rp>(</rp><rt>configuration
 
 ## 設計 inventory 設備清單
 
-要使用 Ansible 對受管節點進行設定之前，我們需要先建立一個 inventory 設備清單檔案並將連入受管節點所需的必要設定用變數的方式寫入其中。
+要使用 Ansible 對受管節點進行設定之前，我們需要先建立一個稱為 inventory 的設備清單檔案在其內定義受管節點以及連入它所需的必要設定。
 
-這個清單可以是類似 INI 格式或是 YAML 標記語言的文字檔，因為 YAML 格式在設定變多的時候可讀性還是很高所以推薦直接優先使用 YAML 的格式來設計設備清單。
+這個檔案可以用類似 INI 或是 YAML 標記語言這兩種格式，因為 YAML 格式規模較大的環境可讀性還是很高的關係，建議直接使用 YAML 的格式來設計 inventory。
 
-我們先建立一個名為 `inventory.yml` 的設備清單檔案，並在其中定義受管節點的相關變數。
+我們先建立一個名為 `inventory.yml` 的檔案，再用純文字文件編輯器打開它。
 
-如果是透過 SSH 連入受管節點的話你可以用 `ansible_host`、`ansible_port`、`ansible_user`、`ansible_password` 等變數來指定連接受管節點 SSH 服務的主機地址、通訊埠號、使用者名稱與密碼。如果是使用密鑰驗證的方式連入受管節點，則可以使用 `ansible_ssh_private_key_file` 變數來指定私鑰檔案的路徑。
+如果你是透過 SSH 連入受管節點的話你可以用 `ansible_host`、`ansible_port`、`ansible_user` 跟 `ansible_password` 的變數來指定連接受管節點 SSH 服務的主機地址、通訊埠號、使用者名稱與密碼。如果是使用密鑰驗證的方式連入受管節點，則可以使用 `ansible_ssh_private_key_file` 變數來指定 SSH 私鑰檔案的路徑。
 
-如果你的受管節點需要透過 sudo 身份驗證才能提昇權限，你可以使用 `ansible_become_password` 來指定身份驗證所需的密碼（通常跟 `ansible_password` 相同）。
+如果你的受管節點需要透過 sudo 身份驗證才能獲得系統管理權限，你可以使用 `ansible_become_password` 變數來指定身份驗證所需的密碼（通常值跟 `ansible_password` 相同）。
 
-如果你的受管節點跟控制節點在同一台電腦上，你可以將 `ansible_connection` 設定為 `local`，這樣 Ansible 就會在本地執行任務，而不需要透過 SSH 連線。
+如果你的受管節點跟控制節點在同一台主機上，你可以將 `ansible_connection` 設定為 `local`，這樣 Ansible 就會直接在本地主機進行設定，而會透過 SSH 連線。
 
-在檔案儲存好之後我們就可以開啟一個文字終端機軟體，把作業目錄切到這個資料夾之後，執行 `ansible -i inventory.yml -m ping all` 命令來測試 Ansible 是否可以正常連進受管節點。有看到輸出綠色 OK 字樣基本上就代表 Ansible 可以正確連入受管節點，如果輸出紅色報錯訊息就需要檢查 inventory 設備清單或 SSH 連線的設定是否正確。
+在檔案儲存好之後我們就可以開啟一個文字終端機軟體，把作業目錄切到這個資料夾之後，執行 `ansible -i inventory.yml -m ping all` 命令來測試 Ansible 是否可以正常地連進受管節點。有看到輸出綠色 OK 字樣基本上就代表 Ansible 可以正確連入受管節點，如果輸出紅色報錯訊息就需要檢查 inventory 設備清單或 SSH 連線的設定是否正確。
 
 ## 執行 Ansible 的兩種方式
 
