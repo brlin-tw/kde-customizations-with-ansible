@@ -16,3 +16,11 @@ path = [
 ]
 SPDX-FileCopyrightText = '2023 Ansible authors <https://github.com/ansible/logos/commit/01a612e>'
 SPDX-License-Identifier = 'CC-BY-SA-4.0+ AND LicenseRef-Ansible-Trademark-Guidelines'
+
+[[annotations]]
+path = [
+    "banner.jpeg",
+    "banner-0.5x.jpeg",
+]
+SPDX-FileCopyrightText = '2026 Ansible authors and KDE authors <https://en.wikipedia.org/wiki/Fair_use>'
+SPDX-License-Identifier = 'LicenseRef-Fair-use'

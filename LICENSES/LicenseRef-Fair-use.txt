@@ -1,0 +1,5 @@
+# The LicenseRef-Fair-use pseudo license
+
+Assets under this pseudo license are considered (in this context) to be used under fair use principles.
+
+Any usage of assets under this pseudo license must not violate the expectations of the corresponding copyright holders, if unsure, contact them via the associated contacts.
