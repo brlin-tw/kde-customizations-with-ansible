@@ -50,6 +50,7 @@ Ubuntu 台灣社群成員
 * <ruby>免代理<rp>(</rp><rt>agentless</rt><rp>)</rp></ruby>架構：目標環境不需要安裝額外的代理程式
 * RHCE 證照會考
 
+[Introduction to Ansible — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html)
 </div>
 <div>
 
