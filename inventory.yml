@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Copyright 2026 林博仁 <buo.ren.lin@gmail.com>
+all:
+  hosts:
+    kde-customization-demo:
+      ansible_host: 192.168.56.103
+      ansible_user: superuser
+      ansible_password: P@$$w0rd
+      ansible_become_password: P@$$w0rd
