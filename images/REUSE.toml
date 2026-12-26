@@ -27,3 +27,11 @@ SPDX-FileCopyrightText = [
     '2026 KDE authors <https://kde.org/stuff/clipart/>'
 ]
 SPDX-License-Identifier = 'LicenseRef-Fair-use'
+
+[[annotations]]
+path = [
+    "control-node-and-managed-nodes.jpg",
+    "control-node-and-managed-nodes.0.5x.jpg",
+]
+SPDX-FileCopyrightText = '2023 Ansible authors <https://github.com/ansible/logos>'
+SPDX-License-Identifier = 'LicenseRef-Fair-use'

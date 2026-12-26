@@ -69,6 +69,28 @@ Ubuntu 台灣社群成員
 
 ---
 
+## 兩個角色
+
+<div class="columns">
+<div>
+
+* <ruby>控制節點<rp>(</rp><rt>control node</rt><rp>)</rp></ruby>：
+    + 執行 Ansible 軟體
+* <ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>：
+    + 要進行設定的（多個）目標環境
+    + 被控制節點透過 SSH 或其他方式連入執行任務
+    + 需有 Python 2/3 執行環境
+
+</div>
+<div>
+
+![Control node and managed nodes](images/control-node-and-managed-nodes.jpg)
+
+</div>
+</div>
+
+---
+
 ## 先決條件
 
 ---
