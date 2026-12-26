@@ -1,0 +1,90 @@
+---
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Copyright 2026 林博仁 <buo.ren.lin@gmail.com>
+marp: true
+lang: zh-TW
+size: 16:9
+paginate: true
+math: mathjax
+style: |
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  rt {
+    font-size: 10pt;
+  }
+---
+
+# 使用 Ansible 維護 KDE 桌面環境的偏好設定
+
+林博仁 &lt;<https://brlin.me>&gt;
+
+---
+
+## Ansible 是什麼？
+
+---
+
+## 先決條件
+
+---
+
+## Ansible 基本概念
+
+* 劇 Play
+* 劇本 Playbook
+* 任務 Task
+* 模組 Module
+* 角色 Role
+* 集合 Collection
+
+---
+
+## inventory 設備清單
+
+---
+
+## playbook 範例
+
+這個劇本的內容大致如下：
+
+```yaml
+- name: Ping all managed nodes
+  hosts: all
+  tasks:
+    - name: Ping the managed node
+      ansible.builtin.ping:
+```
+
+---
+
+## 安裝依賴軟體
+
+---
+
+## 範例：客製 KDE 全域佈景主題
+
+---
+
+## 範例：啟用「<ruby>擺動視窗<rp>(</rp><rt>wobbly effect</rt><rp>)</rp></ruby>」桌面效果
+
+---
+
+## 範例：客製檔案開啟操作滑鼠觸發行為
+
+---
+
+## 範例：客製 Dolphin 的工具列項目
+
+---
+
+## 範例：預設啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+---
+
+## 參考資料
+
+* [林博仁 Buo-ren Lin / OS customizations of Buo-ren Lin · GitLab](https://gitlab.com/brlin/brlin-os-customizations)
+* [Learn - yaml.info](https://www.yaml.info/learn/index.html)  
+  說明 YAML 序列(sequence)與映射(mapping)的基本語法。
