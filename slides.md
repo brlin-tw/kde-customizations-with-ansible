@@ -212,7 +212,22 @@ kde-customization-demo | SUCCESS => {
 
 ---
 
-## 範例：啟用「<ruby>擺動視窗<rp>(</rp><rt>wobbly effect</rt><rp>)</rp></ruby>」桌面效果
+## 範例：啟用「<ruby>擺動視窗<rp>(</rp><rt>wobbly window</rt><rp>)</rp></ruby>」桌面效果
+
+```yaml
+- name: 啟用「擺動視窗」KWin 桌面效果
+  hosts: all
+  tasks:
+    - name: 啟用「擺動視窗」KWin 桌面效果
+      community.general.kdeconfig:
+        path: ~/.config/kwinrc
+        values:
+          - group: Plugins
+            key: wobblywindowsEnabled
+            bool_value: true
+```
+
+[community.general.kdeconfig module – Manage KDE configuration files — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/community/general/kdeconfig_module.html)
 
 ---
 
