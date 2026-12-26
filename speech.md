@@ -20,13 +20,25 @@ Ansible 是由紅帽公司推出的<ruby>設定管理<rp>(</rp><rt>configuration
 
 最後是 Ansible 的自動化劇本使用易讀易寫的 YAML 標記語言撰寫，一般使用者不需要具備深厚的程式設計背景就能上手與修改，降低了學習門檻，也方便多人的協作與版本控制。
 
+## 兩個角色
+
+使用 Ansible 你一定會遇到兩個主要的角色：control node 控制節點跟 managed node 受管節點。
+
+Control node 控制節點，負責執行 Ansible 軟體並透過 SSH 或其他方式操作 managed node 受管節點執行任務。
+
+Managed node 受管節點，則是你主要要進行設定的目標環境，你可以自 control node 對多個 managed node 進行設定。
+
+Managed node 也可以同時兼任 control node，這樣就可以在同一台主機上用 Ansible 設定自己的環境，不過這種情況下沒辦法輕易地做到需要讓自己登出或重新開機這樣的操作。
+
 ## 先決條件
 
-接下來我們來講要讓電腦能夠使用 Ansible 來管理設定，需要先滿足哪些的條件。
+接下來我們來講使用 Ansible 來管理設定，需要先滿足哪些的條件。
 
-首先，你的電腦上必須安裝 Ansible 軟體，安裝方式請參考下面這個連結的說明。以非 rolling release 的 Linux 作業系統散布版來說建議使用 pipx 之類的工具在 Python 虛擬環境中安裝最新版本的 Ansible，避免直接安裝到系統中造成系統的 Python 環境異常。
+首先，control node 控制節點上必須安裝 Ansible 軟體，安裝方式請參考下面這個連結的說明。以非 rolling release 的 Linux 作業系統散布版來說建議使用 pipx 之類的工具在 Python 虛擬環境中安裝最新版本的 Ansible，避免直接安裝到系統中造成系統的 Python 環境異常。
 
-其次，要套用設定的電腦（在 Ansible 的生態系中稱為<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>）必須要能夠被執行 Ansible 的電腦（被稱為<ruby>控制節點<rp>(</rp><rt>control node</rt><rp>)</rp></ruby>）連入（通常是透過 SSH 連線，但是也可以同一台電腦兼任兩個角色自己設定自己），從另一台電腦連入的好處是需要重新開機或登出的操作不會造成設定作業中斷。
+其次，managed node 受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>）必須要能夠被 control node 控制節點連入（通常是透過 SSH 連線，但是也可以同一台電腦兼任兩個角色自己設定自己）
+
+如果你的設定涉及到需要受管節點系統管理權限的操作，你必須確保 control node 可以透過 sudo 或其他方式取得受管節點的系統管理權限。
 
 ## 設計 inventory 設備清單
 
