@@ -30,7 +30,7 @@ Ubuntu 台灣社群成員
 </div>
 <div>
 
-![Banner image](images/banner-0.5x.jpeg)
+![Banner image](images/banner-0.5x.jpg)
 
 </div>
 </div>
