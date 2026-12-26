@@ -24,9 +24,9 @@ Ansible 是由紅帽公司推出的<ruby>設定管理<rp>(</rp><rt>configuration
 
 使用 Ansible 你一定會遇到兩個主要的角色：control node 控制節點跟 managed node 受管節點。
 
-Control node 控制節點，負責執行 Ansible 軟體並透過 SSH 或其他方式操作 managed node 受管節點執行任務。
+Control node 控制節點，負責執行 Ansible 軟體
 
-Managed node 受管節點，則是你主要要進行設定的目標環境，你可以自 control node 對多個 managed node 進行設定。
+Managed node 受管節點，則是你主要要進行設定的目標環境，你可以自 control node 並透過 SSH 或其他方式連入多個 managed node 對它們進行設定。
 
 Managed node 也可以同時兼任 control node，這樣就可以在同一台主機上用 Ansible 設定自己的環境，不過這種情況下沒辦法輕易地做到需要讓自己登出或重新開機這樣的操作。
 
