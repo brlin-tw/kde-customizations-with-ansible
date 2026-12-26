@@ -35,6 +35,8 @@ Ubuntu 台灣社群成員
 </div>
 </div>
 
+<https://brlin.gitlab.io/kde-customizations-with-ansible>
+
 ---
 
 ## Ansible 是什麼？
