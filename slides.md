@@ -212,6 +212,28 @@ kde-customization-demo | SUCCESS => {
 
 ---
 
+## 使用 Plastik 視窗裝飾
+
+```yaml
+- name: 設定使用 Plastik 視窗裝飾
+  hosts: all
+  tasks:
+    - name: 設定使用 Plastik 視窗裝飾
+      community.general.kdeconfig:
+        path: ~/.config/kwinrc
+        values:
+          - group: org.kde.kdecoration2
+            key: library
+            value: org.kde.kwin.aurorae
+          - group: org.kde.kdecoration2
+            key: theme
+            value: kwin4_decoration_qml_plastik
+```
+
+[community.general.kdeconfig module – Manage KDE configuration files — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/community/general/kdeconfig_module.html)
+
+---
+
 ## 範例：啟用「<ruby>擺動視窗<rp>(</rp><rt>wobbly window</rt><rp>)</rp></ruby>」桌面效果
 
 ```yaml
@@ -255,6 +277,7 @@ kde-customization-demo | SUCCESS => {
 ---
 
 ## 範例：預設啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+
 ---
 
 ## 參考資料
