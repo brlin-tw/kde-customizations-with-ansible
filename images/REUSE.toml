@@ -19,8 +19,11 @@ SPDX-License-Identifier = 'CC-BY-SA-4.0+ AND LicenseRef-Ansible-Trademark-Guidel
 
 [[annotations]]
 path = [
-    "banner.jpg",
-    "banner-0.5x.jpg",
+    "banner.jpeg",
+    "banner-0.5x.jpeg",
 ]
-SPDX-FileCopyrightText = '2026 Ansible authors and KDE authors <https://en.wikipedia.org/wiki/Fair_use>'
+SPDX-FileCopyrightText = [
+    '2023 Ansible authors <https://github.com/ansible/logos>',
+    '2026 KDE authors <https://kde.org/stuff/clipart/>'
+]
 SPDX-License-Identifier = 'LicenseRef-Fair-use'
