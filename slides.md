@@ -19,7 +19,8 @@ style: |
 
 # 使用 Ansible 維護 KDE 桌面環境的偏好設定
 
-林博仁 &lt;<https://brlin.me>&gt;
+林博仁 &lt;<https://brlin.me>&gt;  
+Ubuntu 台灣社群成員
 
 ---
 
