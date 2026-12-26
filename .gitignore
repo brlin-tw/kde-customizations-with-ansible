@@ -68,6 +68,7 @@
 *.jpg
 *.png
 !images/*.jpg
+!images/*-fs8.png
 
 # Don't track common export formats from Markdown
 *.doc?

@@ -134,6 +134,13 @@ all:
 
 ---
 
+## ping
+
+![Ping result(success)](images/ping-result-fs8.png)
+![Ping result(failed)](images/ping-result-failed-fs8.png)
+
+---
+
 ## playbook 範例
 
 這個劇本的內容大致如下：
