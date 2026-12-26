@@ -60,8 +60,8 @@ Managed node 也可以同時兼任 control node，這樣就可以在同一台主
 
 Ansible 提供了兩種主要的執行方式：
 
-1. 像剛剛那樣使用 `ansible` ad-hoc 臨時命令直接對受管節點執行單一模組，適合快速檢查或對多個受管節點執行單一操作，例如前面提到的 `ansible -i inventory.yml -m ping all`。
-1. 使用 `ansible-playbook` 命令執行包含多個模組呼叫的自動化劇本檔案。
+一個是像剛剛那樣使用 `ansible` ad-hoc 臨時命令直接對受管節點執行單一模組，適合快速檢查或對多個受管節點執行單一操作，例如前面提到的 `ansible -i inventory.yml -m ping all`。
+另一個是使用 `ansible-playbook` 命令執行包含多個模組呼叫的自動化劇本檔案。
 
 ## 設計 Ansible 自動化劇本
 
