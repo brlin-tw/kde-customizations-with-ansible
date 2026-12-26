@@ -67,6 +67,7 @@
 *.bmp
 *.jpg
 *.png
+!images/*.jpg
 
 # Don't track common export formats from Markdown
 *.doc?
