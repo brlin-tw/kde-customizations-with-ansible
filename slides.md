@@ -27,7 +27,7 @@ Ubuntu 台灣社群成員
 ## Ansible 是什麼？
 
 * Red Hat 公司推出的<ruby>設定管理<rp>(</rp><rt>configuration management</rt><rp>)</rp></ruby>工具
-* 可用來開通、部署、設定或維運網路服務、設備甚至是雲端基礎建設
+* 可用來<ruby>開通<rp>(</rp><rt>provision</rt><rp>)</rp></ruby>、<ruby>部署<rp>(</rp><rt>deploy</rt><rp>)</rp></ruby>、<ruby>設定<rp>(</rp><rt>configure</rt><rp>)</rp></ruby>跟<ruby>維運<rp>(</rp><rt>operate</rt><rp>)</rp></ruby>網路服務、設備甚至是雲端基礎建設
 * RHCE 證照會考
 
 ---
