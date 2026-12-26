@@ -3,5 +3,5 @@
 - name: 確保 Ansible 的受管節點(managed node)都是可存取的
   hosts: all
   tasks:
-    - name: 確保 Ansible 的受管節點都是可存取的
+    - name: 確認控制節點可連入受管節點，且受管節點有 Python 執行環境
       ansible.builtin.ping:
