@@ -22,11 +22,11 @@ Ansible 是由紅帽公司推出的<ruby>設定管理<rp>(</rp><rt>configuration
 
 ## 先決條件
 
-接下來我們來講要讓電腦能夠使用 Ansible 來管理 KDE 桌面環境的設定，需要具備哪些先決條件。
+接下來我們來講要讓電腦能夠使用 Ansible 來管理設定，需要先滿足哪些的條件。
 
-首先，電腦上必須安裝 Ansible，安裝方式請參考下面這個連結的說明，以非 rolling release 的 Linux 作業系統散布版來說建議使用 pipx 工具來安裝最新版本的 Ansible。
+首先，你的電腦上必須安裝 Ansible 軟體，安裝方式請參考下面這個連結的說明。以非 rolling release 的 Linux 作業系統散布版來說建議使用 pipx 之類的工具在 Python 虛擬環境中安裝最新版本的 Ansible，避免直接安裝到系統中造成系統的 Python 環境異常。
 
-其次，要套用設定的電腦（也稱為 Ansible 的<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>）必須能夠被執行 Ansible 的電腦（被稱為<ruby>控制節點<rp>(</rp><rt>control node</rt><rp>)</rp></ruby>）連入（通常是透過 SSH 連線，但是也可以在同一台電腦自己打自己），從另一台電腦連入的好處是需要重開機或登出的操作不會造成設定作業中斷。
+其次，要套用設定的電腦（在 Ansible 的生態系中稱為<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>）必須要能夠被執行 Ansible 的電腦（被稱為<ruby>控制節點<rp>(</rp><rt>control node</rt><rp>)</rp></ruby>）連入（通常是透過 SSH 連線，但是也可以同一台電腦兼任兩個角色自己設定自己），從另一台電腦連入的好處是需要重新開機或登出的操作不會造成設定作業中斷。
 
 ## 設計 inventory 設備清單
 
