@@ -84,7 +84,7 @@ Ubuntu 台灣社群成員
 </div>
 <div>
 
-![Control node and managed nodes](images/control-node-and-managed-nodes.jpg)
+![Control node and managed nodes](images/control-node-and-managed-nodes.0.5x.jpg)
 
 </div>
 </div>
