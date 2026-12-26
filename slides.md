@@ -22,6 +22,8 @@ style: |
 
 # 使用 Ansible 維護 KDE 桌面環境的偏好設定
 
+減少 KDE 桌面環境的設定維護成本
+
 林博仁 &lt;<https://brlin.me>&gt;  
 Ubuntu 台灣社群成員
 
