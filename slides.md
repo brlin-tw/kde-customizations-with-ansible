@@ -148,17 +148,25 @@ all:
 
 ---
 
-## playbook 範例
-
-這個劇本的內容大致如下：
+## 設計 Ansible 自動化劇本
 
 ```yaml
-- name: Ping all managed nodes
+- name: 確保 Ansible 的受管節點(managed node)都是可存取的
   hosts: all
   tasks:
-    - name: Ping the managed node
+    - name: 確認控制節點可連入受管節點，且受管節點有 Python 執行環境
       ansible.builtin.ping:
 ```
+
+```yaml
+- name: 確保 Ansible 的受管節點(managed node)都是可存取的
+  hosts: all
+  tasks:
+    - name: 確認控制節點可連入受管節點，且受管節點有 Python 執行環境
+      ping:
+```
+
+[Ansible playbooks — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html)
 
 ---
 
