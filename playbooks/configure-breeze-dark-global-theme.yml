@@ -5,5 +5,6 @@
   tasks:
     - name: 設定 Breeze Dark KDE 全域佈景主題
       environment:
+        # 設定環境變數以便在無圖形介面模式下成功執行 KDE 命令
         QT_QPA_PLATFORM: offscreen
       ansible.builtin.command: lookandfeeltool --apply org.kde.breezedark.desktop
