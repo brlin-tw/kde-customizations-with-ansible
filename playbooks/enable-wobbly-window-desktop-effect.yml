@@ -1,0 +1,12 @@
+# Copyright 2026 林博仁(Buo-ren Lin) <buo.ren.lin@gmail.com>
+# SPDX-License-Identifier: CC-BY-SA-4.0+
+- name: 啟用「擺動視窗」KWin 桌面效果
+  hosts: all
+  tasks:
+    - name: 啟用「擺動視窗」KWin 桌面效果
+      community.general.kdeconfig:
+        path: ~/.config/kwinrc
+        values:
+          - group: Plugins
+            key: wobblywindowsEnabled
+            bool_value: true
