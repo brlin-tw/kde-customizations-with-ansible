@@ -93,6 +93,11 @@ Ubuntu 台灣社群成員
 
 ## 先決條件
 
+* 安裝 Ansible
+    + `pipx install ansible`
+* Ansible <ruby>控制節點<rp>(</rp><rt>control node</rt><rp>)</rp></ruby>必須能連上<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>
+* <ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>的系統管理權限？
+
 ---
 
 ## Ansible 基本概念
