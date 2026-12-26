@@ -102,7 +102,7 @@ Ubuntu 台灣社群成員
 
 ## Ansible 基本概念
 
-* <ruby>劇<rp>(</rp><rt>play</rt><rp>)</rp></ruby>：一個<ruby>劇本<rp>(</rp><rt>playbook</rt><rp>)</rp></ruby>中定義的操作單位，包含要操作的<ruby>主機群組<rp>(</rp><rt>資料庫伺服器</rt><rp>)</rp></ruby>與<ruby>任務列表<rp>(</rp><rt>安裝 MariaDB⋯⋯</rt><rp>)</rp></ruby>
+* <ruby>劇<rp>(</rp><rt>play</rt><rp>)</rp></ruby>：一個<ruby>劇本<rp>(</rp><rt>playbook</rt><rp>)</rp></ruby>中定義的操作單位，包含要操作的<ruby>主機群組<rp>(</rp><rt>資料庫伺服器</rt><rp>)</rp></ruby>與<ruby>任務清單<rp>(</rp><rt>安裝 MariaDB⋯⋯</rt><rp>)</rp></ruby>
 * <ruby>劇本<rp>(</rp><rt>playbook</rt><rp>)</rp></ruby>：使用 YAML 撰寫的自動化操作檔案，包含一個或多個<ruby>劇<rp>(</rp><rt>play</rt><rp>)</rp></ruby>
 * <ruby>任務<rp>(</rp><rt>task</rt><rp>)</rp></ruby>：在<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>上執行的單一操作，通常會呼叫某個<ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>
 * <ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>：Ansible 內建或由第三方提供的功能單位，用來執行特定操作，例如檢查連線、安裝軟體包等
