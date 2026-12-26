@@ -69,7 +69,7 @@ Ansible 自動化劇本一樣是使用 YAML 標記語言撰寫的文字檔，裡
 
 Ansible 會自動收集受管節點的系統資訊，並將這些資訊保存為一系列稱為 facts 的主機事實變數。這些變數包含了受管節點的作業系統版本、網路介面、磁碟資訊等，讓我們可以在劇本中根據不同的環境條件來執行相應的任務。
 
-我們可以試著執行 `ansible -i inventory.yml -m ansible.builtin.setup all` 來收集受管節點的主機事實變數，這個命令會在所有受管節點上執行 `ansible.builtin.setup` 模組，並將收集到的系統資訊輸出到終端機。
+我們可以試著執行 `ansible -i inventory.yml -m setup all | less` 命令來收集並列舉受管節點的主機事實變數，這個命令會在所有受管節點上執行 `ansible.builtin.setup` 模組，並將收集到的系統資訊輸出到終端機。
 
 ## 範例：客製 KDE 全域佈景主題
 
