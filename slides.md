@@ -141,6 +141,13 @@ all:
 
 ---
 
+## 執行 Ansible 的兩種方式
+
+* <ruby>臨時<rp>(</rp><rt>ad-hoc</rt><rp>)</rp></ruby> 指令：直接在命令列對<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>執行單一 Ansible <ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>操作
+* 使用 `ansible-playbook` 命令執行包含多個模組呼叫的自動化劇本檔案
+
+---
+
 ## playbook 範例
 
 這個劇本的內容大致如下：
