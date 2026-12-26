@@ -111,7 +111,26 @@ Ubuntu 台灣社群成員
 
 ---
 
-## inventory 設備清單
+## <ruby>設備清單<rp>(</rp><rt>inventory</rt><rp>)</rp></ruby>
+
+```ini
+# INI
+managed-node ansible_host=192.168.1.100 ansible_port=22 ansible_user=superuser ansible_password=P@$$w0rd ansible_become_password=P@$$w0rd
+```
+
+```yaml
+# YAML
+all:
+  hosts:
+    managed-node:
+      ansible_host: 192.168.1.100
+      ansible_port: 22
+      ansible_user: superuser
+      ansible_password: P@$$w0rd
+      ansible_become_password: P@$$w0rd
+```
+
+[How to build your inventory — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/inventory_guide/intro_inventory.html)
 
 ---
 
