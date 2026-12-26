@@ -15,6 +15,7 @@ path = [
     "**/AGENTS.md",
     "*.README.md",
     "**/README.md",
+    "slides.md",
     "speech.md",
 ]
 SPDX-FileCopyrightText = '2026 林博仁(Buo-ren Lin) <buo.ren.lin@gmail.com>'
