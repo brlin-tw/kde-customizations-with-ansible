@@ -170,7 +170,28 @@ all:
 
 ---
 
-## 安裝依賴軟體
+## <ruby>事實變數<rp>(</rp><rt>facts variables</rt><rp>)</rp></ruby>
+
+```text
+$ ansible -i inventory.yml -m setup all | head --lines=15
+kde-customization-demo | SUCCESS => {
+    "ansible_facts": {
+        "ansible_all_ipv4_addresses": [
+            "192.168.56.103",
+            "10.0.2.15"
+        ],
+        "ansible_all_ipv6_addresses": [
+            "fe80::931c:588e:241f:e9f0",
+            "fd17:625c:f037:2:a00:27ff:fe5f:e312",
+            "fe80::a00:27ff:fe5f:e312"
+        ],
+        "ansible_apparmor": {
+            "status": "enabled"
+        },
+        "ansible_architecture": "x86_64",
+```
+
+[Discovering variables: facts and magic variables — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_facts.html#information-about-ansible-magic-variables)
 
 ---
 
