@@ -121,6 +121,8 @@ git clone https://gitlab.com/brlin/kde-customizations-with-ansible.git
 
 ## 可重複使用 Ansible 資源
 
+很多東西不用再重造輪子：
+
 * <ruby>角色<rp>(</rp><rt>role</rt><rp>)</rp></ruby>：將一主題相關的 <ruby>任務<rp>(</rp><rt>task</rt><rp>)</rp></ruby>、<ruby>變數<rp>(</rp><rt>variable</rt><rp>)</rp></ruby>、<ruby>模板<rp>(</rp><rt>template</rt><rp>)</rp></ruby>等組織在一起，方便重複使用
 * <ruby>集合<rp>(</rp><rt>collection</rt><rp>)</rp></ruby>：Ansible <ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>、<ruby>角色<rp>(</rp><rt>role</rt><rp>)</rp></ruby>等資源的集合，方便管理與散布
 
