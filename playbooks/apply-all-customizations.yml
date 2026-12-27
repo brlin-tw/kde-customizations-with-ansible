@@ -1,22 +1,19 @@
 # Copyright 2026 林博仁(Buo-ren Lin) <buo.ren.lin@gmail.com>
 # SPDX-License-Identifier: CC-BY-SA-4.0+
-- name: 套用所有 KDE 客製化設定
-  hosts: all
-  tasks:
-    - name: 套用 Breeze Dark KDE 全域佈景主題
-      ansible.builtin.import_playbook: apply-breeze-dark-theme.yml
+- name: 套用 Breeze Dark KDE 全域佈景主題
+  ansible.builtin.import_playbook: configure-breeze-dark-global-theme.yml
 
-    - name: 設定使用 Plastik 視窗裝飾
-      ansible.builtin.import_playbook: apply-plastik-window-decoration.yml
+- name: 設定使用 Plastik 視窗裝飾
+  ansible.builtin.import_playbook: configure-plastik-window-decoration.yml
 
-    - name: 啟用「擺動視窗」KWin 桌面效果
-      ansible.builtin.import_playbook: enable-kwin-wobbly-windows-effect.yml
+- name: 啟用「擺動視窗」KWin 桌面效果
+  ansible.builtin.import_playbook: enable-wobbly-window-desktop-effect.yml
 
-    - name: 禁用 KDE 單擊滑鼠主要按鍵會開啟檔案之行為
-      ansible.builtin.import_playbook: disable-kde-single-click-to-open-files.yml
+- name: 禁用 KDE 單擊滑鼠主要按鍵會開啟檔案之行為
+  ansible.builtin.import_playbook: disable-single-click-open-file-behavior.yml
 
-    - name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
-      ansible.builtin.import_playbook: enable-kate-file-browser-plugin.yml
+- name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+  ansible.builtin.import_playbook: enable-kate-file-browser-plugin.yml
 
-    - name: 新增「上一層目錄」Dolphin 工具列圖示
-      ansible.builtin.import_playbook: add-dolphin-up-directory-toolbar-icon.yml
+- name: 新增「上一層目錄」Dolphin 工具列圖示
+  ansible.builtin.import_playbook: add-dolphin-up-toolbar-icon.yml
