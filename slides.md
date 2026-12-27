@@ -146,6 +146,9 @@ all:
 * <ruby>臨時<rp>(</rp><rt>ad-hoc</rt><rp>)</rp></ruby> 指令：直接在命令列對<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>執行單一 Ansible <ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>操作
 * 使用 `ansible-playbook` 命令執行包含多個模組呼叫的自動化劇本檔案
 
+[Introduction to ad hoc commands — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/command_guide/intro_adhoc.html)  
+[Ansible playbooks — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html)
+
 ---
 
 ## 設計 Ansible 自動化劇本
@@ -283,6 +286,10 @@ kde-customization-demo | SUCCESS => {
       ansible.builtin.package:
         name: python3-lxml
 ```
+
+[ansible.builtin.package module – Generic OS package manager — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/package_module.html)  
+[ansible.builtin.apt module – Manages apt-packages — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/apt_module.html)  
+[ansible.builtin.dnf module – Manages packages with the dnf package manager — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/dnf_module.html)
 
 ---
 
