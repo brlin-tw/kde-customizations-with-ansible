@@ -360,6 +360,27 @@ kde-customization-demo | SUCCESS => {
 
 ## 範例：預設啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
 
+```yaml
+- name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+  hosts: all
+  tasks:
+    - name: 確保 Kate 資料目錄存在
+      become: false
+      ansible.builtin.file:
+        path: ~/.local/share/kate
+        state: directory
+        mode: '0755'
+
+    - name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+      become: false
+      community.general.kdeconfig:
+        path: ~/.local/share/kate/anonymous.katesession
+        values:
+          - group: Kate Plugins
+            key: katefilebrowserplugin
+            value: true
+```
+
 ---
 
 ## 參考資料
