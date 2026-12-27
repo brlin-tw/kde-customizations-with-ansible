@@ -106,3 +106,11 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 接下來我們來看怎麼用 Ansbile 劇本將 KWin 視窗管理員的視窗裝飾改為比較接近 Windows 作業系統風格的 Plastik 視窗裝飾。
 
 我們這邊使用了 `community.general.kdeconfig` 這個社群維護的模組來編輯 KDE 的設定檔，我們只需要指定要修改的 KDE 設定檔路徑，以及要修改的設定值的所屬選項群組、鍵名和數值即可。
+
+## 範例：啟用「<ruby>擺動視窗<rp>(</rp><rt>wobbly window</rt><rp>)</rp></ruby>」桌面效果
+
+接下來我們來看怎麼用 Ansible 劇本啟用 KWin 的「擺動視窗」桌面效果。
+
+這個桌面效果的功能就是讓你在左右拖曳視窗時，視窗會呈現像果凍般的擺動效果，增加桌面操作的趣味性。
+
+我們一樣透過 `community.general.kdeconfig` 模組來修改 KWin 的設定檔，啟用這個桌面效果。只需要指定 `~/.config/kwinrc` 作為設定檔路徑，並在 `Plugins` 群組下將 `wobblywindowsEnabled` 設定為 `true` 即可。
