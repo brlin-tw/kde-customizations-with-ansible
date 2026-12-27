@@ -331,7 +331,7 @@ kde-customization-demo | SUCCESS => {
   hosts: all
   tasks:
     - name: 安裝執行自動化劇本所需依賴軟體
-      become: true
+      become: true # 使用系統管理權限執行
       ansible.builtin.package:
         name: python3-lxml
 ```
