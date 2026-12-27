@@ -1,0 +1,18 @@
+# Copyright 2026 林博仁(Buo-ren Lin) <buo.ren.lin@gmail.com>
+# SPDX-License-Identifier: CC-BY-SA-4.0+
+- name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+  hosts: all
+  tasks:
+    - name: 確保 Kate 資料目錄存在
+      ansible.builtin.file:
+        path: ~/.local/share/kate
+        state: directory
+        mode: '0755'
+
+    - name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+      community.general.kdeconfig:
+        path: ~/.local/share/kate/anonymous.katesession
+        values:
+          - group: Kate Plugins
+            key: katefilebrowserplugin
+            value: true
