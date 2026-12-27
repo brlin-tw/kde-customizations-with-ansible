@@ -243,7 +243,8 @@ kde-customization-demo | SUCCESS => {
       ansible.builtin.command: lookandfeeltool --apply org.kde.breezedark.desktop
 ```
 
-[ansible.builtin.command module – Execute commands on targets — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/command_module.html)
+[ansible.builtin.command module – Execute commands on targets — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/command_module.html)  
+[ansible.builtin.shell module – Execute shell commands on targets — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/shell_module.html)
 
 ---
 
