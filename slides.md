@@ -307,7 +307,16 @@ kde-customization-demo | SUCCESS => {
         path: ~/.local/share/kxmlgui5/dolphin
         state: directory
         mode: '0755'
+```
 
+[ansible.builtin.stat module – Retrieve file or file system status — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/stat_module.html)  
+[ansible.builtin.file module – Manage files and file properties — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/file_module.html)
+
+---
+
+## 範例：客製 Dolphin 的工具列項目(3)
+
+```yaml
     - name: |
         如果既有的 Dolphin 使用者介面設定檔不存在，則安裝一個（舊版的）
         Dolphin UI 設定檔作為範本
@@ -318,7 +327,12 @@ kde-customization-demo | SUCCESS => {
         mode: '0644'
 ```
 
-## 範例：客製 Dolphin 的工具列項目(3)
+[ansible.builtin.copy module – Copy files to remote locations — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/copy_module.html)  
+[ansible.builtin.template module – Template a file out to a target host — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/template_module.html)
+
+---
+
+## 範例：客製 Dolphin 的工具列項目(4)
 
 ```yaml
     - name: 檢查「回到上一層目錄」工具列選項是否已經存在
@@ -339,6 +353,8 @@ kde-customization-demo | SUCCESS => {
           - Action:
               name: go_up
 ```
+
+[community.general.xml module – Manage bits and pieces of XML files or strings — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/community/general/xml_module.html)
 
 ---
 
