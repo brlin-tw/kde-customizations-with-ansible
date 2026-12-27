@@ -412,4 +412,4 @@ kde-customization-demo | SUCCESS => {
 * [林博仁 Buo-ren Lin / OS customizations of Buo-ren Lin · GitLab](https://gitlab.com/brlin/brlin-os-customizations)  
   我自己的作業系統客製 Ansible 自動化劇本
 * [Learn - yaml.info](https://www.yaml.info/learn/index.html)  
-  說明 YAML 序列(sequence)與映射(mapping)的基本語法。
+  說明 YAML 序列(sequence)與映射(mapping)的基本語法
