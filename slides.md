@@ -114,8 +114,19 @@ git clone https://gitlab.com/brlin/kde-customizations-with-ansible.git
 * <ruby>劇本<rp>(</rp><rt>playbook</rt><rp>)</rp></ruby>：使用 YAML 撰寫的自動化操作檔案，包含一個或多個<ruby>劇<rp>(</rp><rt>play</rt><rp>)</rp></ruby>
 * <ruby>任務<rp>(</rp><rt>task</rt><rp>)</rp></ruby>：在<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>上執行的單一操作，通常會呼叫某個<ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>
 * <ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>：Ansible 內建或由第三方提供的功能單位，用來執行特定操作，例如檢查連線、安裝軟體包等
+
+[Ansible concepts — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/getting_started/basic_concepts.html)
+
+---
+
+## 可重複使用 Ansible 資源
+
 * <ruby>角色<rp>(</rp><rt>role</rt><rp>)</rp></ruby>：將一主題相關的 <ruby>任務<rp>(</rp><rt>task</rt><rp>)</rp></ruby>、<ruby>變數<rp>(</rp><rt>variable</rt><rp>)</rp></ruby>、<ruby>模板<rp>(</rp><rt>template</rt><rp>)</rp></ruby>等組織在一起，方便重複使用
 * <ruby>集合<rp>(</rp><rt>collection</rt><rp>)</rp></ruby>：Ansible <ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>、<ruby>角色<rp>(</rp><rt>role</rt><rp>)</rp></ruby>等資源的集合，方便管理與散布
+
+[Roles — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_reuse_roles.html)  
+[Ansible collections | Ansible documentation](https://docs.ansible.com/collections.html)  
+[Ansible Galaxy - Welcome to Galaxy](https://galaxy.ansible.com/)
 
 ---
 
