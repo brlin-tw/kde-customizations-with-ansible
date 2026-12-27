@@ -272,7 +272,66 @@ kde-customization-demo | SUCCESS => {
 
 ---
 
-## 範例：客製 Dolphin 的工具列項目
+## 範例：客製 Dolphin 的工具列項目(1)
+
+```yaml
+- name: 新增「上一層目錄」Dolphin 工具列圖示
+  hosts: all
+  tasks:
+    - name: 安裝執行自動化劇本所需依賴軟體
+      become: true
+      ansible.builtin.package:
+        name: python3-lxml
+```
+
+---
+
+## 範例：客製 Dolphin 的工具列項目(2)
+
+```yaml
+    - name: 檢查 Dolphin 使用者介面設定檔是否存在
+      register: dolphinui_config_presence_raw
+      ansible.builtin.stat:
+        path: ~/.local/share/kxmlgui5/dolphin/dolphinui.rc
+
+    - name: 確保 Dolphin 的 kxmlgui 設定檔所在目錄存在
+      when: not dolphinui_config_presence_raw.stat.exists
+      ansible.builtin.file:
+        path: ~/.local/share/kxmlgui5/dolphin
+        state: directory
+        mode: '0755'
+
+    - name: |
+        如果既有的 Dolphin 使用者介面設定檔不存在，則安裝一個（舊版的）
+        Dolphin UI 設定檔作為範本
+      when: not dolphinui_config_presence_raw.stat.exists
+      ansible.builtin.copy:
+        src: kxmlgui5/dolphin/dolphinui.rc
+        dest: ~/.local/share/kxmlgui5/dolphin/dolphinui.rc
+        mode: '0644'
+```
+
+## 範例：客製 Dolphin 的工具列項目(3)
+
+```yaml
+    - name: 檢查「回到上一層目錄」工具列選項是否已經存在
+      register: dolphin_go_up_toolbar_option_presence_raw
+      community.general.xml:
+        path: ~/.local/share/kxmlgui5/dolphin/dolphinui.rc
+        xpath: '/gui/ToolBar[@name="mainToolBar"]/Action[@name="go_up"]'
+        count: true
+
+    - name: 新增「回到上一層目錄」工具列選項到 Dolphin 檔案管理員的主工具列
+      when: dolphin_go_up_toolbar_option_presence_raw.count == 0
+      community.general.xml:
+        path: ~/.local/share/kxmlgui5/dolphin/dolphinui.rc
+        backup: true
+        xpath: '/gui/ToolBar[@name="mainToolBar"]/Action[@name="go_back"]'
+        insertafter: true
+        add_children:
+          - Action:
+              name: go_up
+```
 
 ---
 
