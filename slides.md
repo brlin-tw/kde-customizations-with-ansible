@@ -162,6 +162,13 @@ all:
 ## ping
 
 ![Ping result(success)](images/ping-result-fs8.png)
+
+[ansible.builtin.ping module – Try to connect to host, verify a usable python and return pong on success — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/ping_module.html)
+
+---
+
+## ping failed
+
 ![Ping result(failed)](images/ping-result-failed-fs8.png)
 
 ---
