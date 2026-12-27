@@ -115,7 +115,8 @@ git clone https://gitlab.com/brlin/kde-customizations-with-ansible.git
 * <ruby>任務<rp>(</rp><rt>task</rt><rp>)</rp></ruby>：在<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>上執行的單一操作，通常會呼叫某個<ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>
 * <ruby>模組<rp>(</rp><rt>module</rt><rp>)</rp></ruby>：Ansible 內建或由第三方提供的功能單位，用來執行特定操作，例如檢查連線、安裝軟體包等
 
-[Ansible concepts — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/getting_started/basic_concepts.html)
+[Ansible concepts — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/getting_started/basic_concepts.html)  
+[Index of all Modules — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/index_module.html)
 
 ---
 
