@@ -43,6 +43,7 @@ Ubuntu 台灣社群成員
 
 ```bash
 git clone https://gitlab.com/brlin/kde-customizations-with-ansible.git
+cd kde-customizations-with-ansible
 ```
 
 ---
