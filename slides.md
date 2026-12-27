@@ -39,7 +39,7 @@ Ubuntu 台灣社群成員
 
 ---
 
-## 簡報跟可以自己一起操作的檔案
+## ~~（天窗的）~~ 演講稿跟可以自己一起操作的檔案
 
 ```bash
 git clone https://gitlab.com/brlin/kde-customizations-with-ansible.git
