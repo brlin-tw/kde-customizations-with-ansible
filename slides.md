@@ -248,13 +248,13 @@ kde-customization-demo | SUCCESS => {
 
 ---
 
-## 使用 Plastik 視窗裝飾
+## 範例：改用 Plastik KWin 視窗裝飾
 
 ```yaml
-- name: 設定使用 Plastik 視窗裝飾
+- name: 設定使用 Plastik KWin 視窗裝飾
   hosts: all
   tasks:
-    - name: 設定使用 Plastik 視窗裝飾
+    - name: 設定使用 Plastik KWin 視窗裝飾
       community.general.kdeconfig:
         path: ~/.config/kwinrc
         values:
