@@ -415,6 +415,14 @@ kde-customization-demo | SUCCESS => {
 
 ---
 
+## Live demo?
+
+```bash
+ansible-playbook playbooks/apply-all-customizations.yml
+```
+
+---
+
 ## 參考資料
 
 * [林博仁 Buo-ren Lin / OS customizations of Buo-ren Lin · GitLab](https://gitlab.com/brlin/brlin-os-customizations)  
