@@ -106,6 +106,8 @@ git clone https://gitlab.com/brlin/kde-customizations-with-ansible.git
 * Ansible <ruby>控制節點<rp>(</rp><rt>control node</rt><rp>)</rp></ruby>必須能連上<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>
 * <ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>的系統管理權限？
 
+[Installing Ansible — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html)
+
 ---
 
 ## Ansible 基本概念
