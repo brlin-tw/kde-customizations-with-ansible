@@ -39,6 +39,14 @@ Ubuntu 台灣社群成員
 
 ---
 
+## 簡報跟可以自己一起操作的檔案
+
+```bash
+git clone https://gitlab.com/brlin/kde-customizations-with-ansible.git
+```
+
+---
+
 ## Ansible 是什麼？
 
 <div class="columns">
