@@ -114,3 +114,9 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 這個桌面效果的功能就是讓你在左右拖曳視窗時，視窗會呈現像果凍般的擺動效果，增加桌面操作的趣味性。
 
 我們一樣透過 `community.general.kdeconfig` 模組來修改 KWin 的設定檔，啟用這個桌面效果。只需要指定 `~/.config/kwinrc` 作為設定檔路徑，並在 `Plugins` 群組下將 `wobblywindowsEnabled` 設定為 `true` 即可。
+
+## 範例：預設啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+
+接下來我們來看看如何透過 Ansible 劇本預設啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件。這個是讓 Kate 編輯器的側邊欄可以瀏覽開啟的文件所在的目錄跟檔案的功能。
+
+這個設定的所在位置位於家目錄底下的 .local/share/kate/anonymous.katesession 檔案，首先我們先用 `ansible.builtin.file` 模組確保 Kate 的資料目錄存在才能夠使用 `community.general.kdeconfig` 模組來建立或修改 Kate 的設定檔。
