@@ -95,7 +95,7 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 
 ## 範例：客製 KDE 全域佈景主題
 
-可以順利連接到受管節點之後，接下來我們來寫一個劇本來客製 KDE 全域佈景主題。
+可以順利連接到受管節點之後，接下來我們來寫一個劇本來將預設為淺色的 KDE 全域佈景主題改為深色的。
 
 首先我們開啟 [playbooks/configure-breeze-dark-global-theme.yml 這個劇本檔](playbooks/configure-breeze-dark-global-theme.yml)，這邊我們可以看到我們在劇本中呼叫了 `ansible.builtin.command` 這個 Ansible 模組來在受管節點中執行命令。前面的 `environment` 字典可以設定模組執行時期的環境變數，那是讓原本需要在圖形操作環境中才能執行的命令可以正常運行才加的。
 
