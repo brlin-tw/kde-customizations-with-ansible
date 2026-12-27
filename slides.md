@@ -283,6 +283,31 @@ kde-customization-demo | SUCCESS => {
 
 ---
 
+## 範例：預設啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+
+```yaml
+- name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+  hosts: all
+  tasks:
+    - name: 確保 Kate 資料目錄存在
+      become: false
+      ansible.builtin.file:
+        path: ~/.local/share/kate
+        state: directory
+        mode: '0755'
+
+    - name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
+      become: false
+      community.general.kdeconfig:
+        path: ~/.local/share/kate/anonymous.katesession
+        values:
+          - group: Kate Plugins
+            key: katefilebrowserplugin
+            value: true
+```
+
+---
+
 ## 範例：客製 Dolphin 的工具列項目(1)
 
 ```yaml
@@ -363,31 +388,6 @@ kde-customization-demo | SUCCESS => {
 ```
 
 [community.general.xml module – Manage bits and pieces of XML files or strings — Ansible Community Documentation](https://docs.ansible.com/projects/ansible/latest/collections/community/general/xml_module.html)
-
----
-
-## 範例：預設啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
-
-```yaml
-- name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
-  hosts: all
-  tasks:
-    - name: 確保 Kate 資料目錄存在
-      become: false
-      ansible.builtin.file:
-        path: ~/.local/share/kate
-        state: directory
-        mode: '0755'
-
-    - name: 啟用 Kate 編輯器的「檔案系統瀏覽器」可接入元件
-      become: false
-      community.general.kdeconfig:
-        path: ~/.local/share/kate/anonymous.katesession
-        values:
-          - group: Kate Plugins
-            key: katefilebrowserplugin
-            value: true
-```
 
 ---
 
