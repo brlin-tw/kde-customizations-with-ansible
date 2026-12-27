@@ -100,3 +100,9 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 首先我們開啟 [playbooks/configure-breeze-dark-global-theme.yml 這個劇本檔](playbooks/configure-breeze-dark-global-theme.yml)，這邊我們可以看到我們在劇本中呼叫了 `ansible.builtin.command` 這個 Ansible 模組來在受管節點中執行命令。前面的 `environment` 字典可以設定模組執行時期的環境變數，那是讓原本需要在圖形操作環境中才能執行的命令可以正常運行才加的。
 
 `ansible.builtin.command` 這個 Ansible 模組在執行命令的時候不會通過一個 shell 直譯器，這代表說像是星號之類由 shell 直譯器解讀的<ruby>檔名展開<rp>(</rp><rt>filename expansion</rt><rp>)</rp></ruby>語法將不會被解讀，如果你需要那樣的功能您可以改用 `ansible.builtin.shell` 模組來執行命令。投影片底下有放這兩個 Ansible 模組對應官方說明文件可以參考這些模組分別支援哪些參數、會回傳什麼資料以及常見的使用範例代碼可以參考。
+
+## 範例：改用 Plastik KWin 視窗裝飾
+
+接下來我們來看怎麼用 Ansbile 劇本將 KWin 視窗管理員的視窗裝飾改為比較接近 Windows 作業系統風格的 Plastik 視窗裝飾。
+
+我們這邊使用了 `community.general.kdeconfig` 這個社群維護的模組來編輯 KDE 的設定檔，我們只需要指定要修改的 KDE 設定檔路徑，以及要修改的設定值的所屬選項群組、鍵名和數值即可。
