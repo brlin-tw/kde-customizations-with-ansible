@@ -122,3 +122,21 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 這個設定的所在位置位於家目錄底下的 `.local/share/kate/anonymous.katesession` 檔案，首先我們先透過 `ansible.builtin.file` 這個 Ansible 模組確保 `.local/share/kate` 這個資料夾存在，才能夠使用 `community.general.kdeconfig` 模組來建立或修改 Kate 的設定檔。
 
 要注意 `ansible.builtin.file` 模組的 `mode` 參數值因為 YAML 直譯器數值型態認定的原因只建議使用字串作為值，也就是說 `0775` 必須要用引號括住讓它被判別為字串而非十進制或八進制的整數，不然有可能會被解讀為預期外之數值。
+
+## 範例：客製 Dolphin 的工具列項目(1)
+
+接下來我們來看怎麼用 Ansible 客製 Dolphin 工具列上要顯示的項目。這個設定的位置是在家目錄下的 .local/share/kxmlgui5/dolphin/dolphinui.rc 檔案，比較麻煩的是這個檔案只會在 Dolphin 軟體自定義工作列項目之後才會被建立，單純啟動 Dolphin 軟體是不會的，所以我們缺少可以拿來客製檔案內容的基底檔案。
+
+這個檔案是 XML 標記語言的格式，要使用 `community.general.xml` 模組操作 XML 標記語言檔案的內容，我們需要在 Ansible 受管節點上安裝 lxml Python 軟體包。要做到這件事情我們可以使用 `ansible.builtin.package` 模組，因為安裝軟體到系統中需要系統管理權限，所以我們任務要加上 `become: true` 鍵讓模組使用 root 身分執行才能夠順利安裝。
+
+`ansible.builtin.package`  模組跟 `ansible.builtin.apt` 與 `ansible.builtin.dnf` 模組不同的地方是它會自動偵測受管節點所使用的軟體包管理系統，並使用相應的模組來安裝軟體包，這樣我們就不需要針對不同的作業系統寫不同的安裝任務了。
+
+## 範例：客製 Dolphin 的工具列項目(2)
+
+接下來我們要根據 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` 檔案的存在與否決定要怎麼要進行後續的客製化操作，我們可以用 `ansible.builtin.stat` 這個模組來做到這件事，這個模組偵測指定檔案系統路徑的狀態，然後會透過回傳值中的 `stat` 字典將指定路徑檔案的檢查結果傳回，我們可以透過 `register` 任務參數將檢查結果的保存到一個變數中供接下來的任務進行分析。
+
+下一個任務用到了 `when` 任務屬性來決定是否需要執行，這個屬性的值是一個 Jinja 模板引擎的表達式，表達式被解讀為 `true` 的話任務就會被執行。Jinja 表達式的語法不在這次演說的範疇中所以我們不會詳細說明，不過單純從語意來看您應該可以看得出這個任務會在 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` 檔案不存在的時候執行。這個任務使用 `ansible.builtin.file` 模組將 `~/.local/share/kxmlgui5/dolphin` 這個資料夾建立起來，這樣我們才能夠在接下來的任務中將 `dolphinui.rc` 這個檔案放進去。
+
+## 範例：客製 Dolphin 的工具列項目(3)
+
+下一個任務也是使用 `when` 任務屬性只在 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` 檔案不存在的時候才執行，這裡我們用 `ansible.builtin.copy` 這個模組將控制節點本地 Ansible 劇本所在目錄中 `files` 目錄底下從舊版 Dolphin 軟體獲得的 `kxmlgui5/dolphin/dolphinui.rc` 檔案上傳到受管節點的 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` 路徑，並指定其 Unix 檔案存取權限為 `0644`。
