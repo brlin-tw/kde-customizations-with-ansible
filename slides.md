@@ -394,14 +394,14 @@ kde-customization-demo | SUCCESS => {
 
 ```yaml
     - name: 檢查「回到上一層目錄」工具列選項是否已經存在
-      register: dolphin_go_up_toolbar_option_presence_raw
+      register: go_up_toolbar_action_count
       community.general.xml:
         path: ~/.local/share/kxmlgui5/dolphin/dolphinui.rc
         xpath: '/gui/ToolBar[@name="mainToolBar"]/Action[@name="go_up"]'
         count: true
 
     - name: 新增「回到上一層目錄」工具列選項到 Dolphin 檔案管理員的主工具列
-      when: dolphin_go_up_toolbar_option_presence_raw.count == 0
+      when: go_up_toolbar_action_count.count == 0
       community.general.xml:
         path: ~/.local/share/kxmlgui5/dolphin/dolphinui.rc
         xpath: '/gui/ToolBar[@name="mainToolBar"]/Action[@name="go_back"]'
