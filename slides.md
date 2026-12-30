@@ -404,7 +404,6 @@ kde-customization-demo | SUCCESS => {
       when: dolphin_go_up_toolbar_option_presence_raw.count == 0
       community.general.xml:
         path: ~/.local/share/kxmlgui5/dolphin/dolphinui.rc
-        backup: true
         xpath: '/gui/ToolBar[@name="mainToolBar"]/Action[@name="go_back"]'
         insertafter: true
         add_children:
