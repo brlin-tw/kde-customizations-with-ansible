@@ -14,9 +14,9 @@ Ansible 是由紅帽公司推出的<ruby>設定管理<rp>(</rp><rt>configuration
 
 使用 Ansible 而非 Shell 腳本等手段來進行 KDE 桌面環境的設定，有幾個好處。
 
-首先是維持冪等性(indepotence)，Ansible 內建許多模組支援安全地重複套用相同的設定到你的系統。不會像某些腳本可能第一次執行沒問題，但是再次執行就會爆掉或是產生像是設定檔中出現多行重複的設定行之類的副作用。
+首先是維持冪等性(idempotence)，Ansible 內建許多模組支援安全地重複套用相同的設定到你的系統。不會像某些腳本可能第一次執行沒問題，但是再次執行就會爆掉或是產生像是設定檔中出現多行重複的設定行之類的副作用。
 
-再來是高度的可移植性，Ansible 預設會自動偵測目標系統的環境並將其保存為一系列稱為 facts 的主機事實變數。透過這個變數我們可以快速地撰寫相容於 Debian 系、RedHat 系或其他類型 Linux 作業系統散布版支設定而不需要自己實作環境偵測的邏輯。
+再來是高度的可移植性，Ansible 預設會自動偵測目標系統的環境並將其保存為一系列稱為 facts 的主機事實變數。透過這個變數我們可以快速地撰寫相容於 Debian 系、RedHat 系或其他類型 Linux 作業系統散布版之設定而不需要自己實作環境偵測的邏輯。
 
 最後是 Ansible 的自動化劇本使用易讀易寫的 YAML 標記語言撰寫，一般使用者不需要具備深厚的程式設計背景就能上手與修改，降低了學習門檻，也方便多人的協作與版本控制。
 
@@ -34,9 +34,9 @@ Managed node 也可以同時兼任 control node，這樣就可以在同一台主
 
 接下來我們來講使用 Ansible 來管理設定，需要先滿足哪些的條件。
 
-首先，control node 控制節點上必須安裝 Ansible 軟體，安裝方式請參考下面這個連結的說明。以非 rolling release 的 Linux 作業系統散布版來說建議使用 pipx 之類的工具在 Python 虛擬環境中安裝最新版本的 Ansible，避免直接安裝到系統中造成系統的 Python 環境異常。
+首先，control node 控制節點上必須安裝 Ansible 軟體，安裝方式請參考[下面這個連結](https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html)的說明。以非 rolling release 的 Linux 作業系統散布版來說建議使用 pipx 之類的工具在 Python 虛擬環境中安裝最新版本的 Ansible，避免直接安裝到系統中造成系統的 Python 環境異常。
 
-其次，managed node 受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>）必須要能夠被 control node 控制節點連入（通常是透過 SSH 連線，但是也可以同一台電腦兼任兩個角色自己設定自己）
+其次，managed node 受管節點必須要能夠被 control node 控制節點連入（通常是透過 SSH 連線，但是也可以同一台電腦兼任兩個角色自己設定自己）
 
 如果你的設定涉及到需要受管節點系統管理權限的操作，你必須有受管節點的系統管理權限。
 
@@ -52,7 +52,7 @@ Managed node 也可以同時兼任 control node，這樣就可以在同一台主
 
 如果你的受管節點需要透過 sudo 身份驗證才能獲得系統管理權限，你可以使用 `ansible_become_password` 變數來指定身份驗證所需的密碼（通常值跟 `ansible_password` 相同）。
 
-如果你的受管節點跟控制節點在同一台主機上，你可以將 `ansible_connection` 設定為 `local`，這樣 Ansible 就會直接在本地主機進行設定，而會透過 SSH 連線。
+如果你的受管節點跟控制節點在同一台主機上，你可以將 `ansible_connection` 設定為 `local`，這樣 Ansible 就會直接在本地主機進行設定，而不會透過 SSH 連線。
 
 在檔案儲存好之後我們就可以開啟一個文字終端機軟體，把作業目錄切到這個資料夾之後，執行 `ansible -i inventory.yml -m ping all` 命令來測試 Ansible 是否可以正常地連進受管節點。有看到輸出綠色 OK 字樣基本上就代表 Ansible 可以正確連入受管節點，如果輸出紅色報錯訊息就需要檢查 inventory 設備清單或 SSH 連線的設定是否正確。
 
@@ -65,7 +65,7 @@ Ansible 提供了兩種主要的執行方式：
 
 ## 設計 Ansible 自動化劇本
 
-接下來我們來說明怎麼設計樣去設計 Ansible 自動化劇本。
+接下來我們來說明怎麼樣去設計 Ansible 自動化劇本。
 
 Ansible 自動化劇本一樣是使用 YAML 標記語言撰寫的文字檔，裡面定義了要在受管節點上執行的任務、每個任務執行使用的模組以及模組相關的變數。
 
@@ -103,7 +103,7 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 
 ## 範例：改用 Plastik KWin 視窗裝飾
 
-接下來我們來看怎麼用 Ansbile 劇本將 KWin 視窗管理員的視窗裝飾改為比較接近 Windows 作業系統風格的 Plastik 視窗裝飾。
+接下來我們來看怎麼用 Ansible 劇本將 KWin 視窗管理員的視窗裝飾改為比較接近 Windows 作業系統風格的 Plastik 視窗裝飾。
 
 我們這邊使用了 `community.general.kdeconfig` 這個社群維護的模組來編輯 KDE 的設定檔，我們只需要指定要修改的 KDE 設定檔路徑，以及要修改的設定值的所屬選項群組、鍵名和數值即可。
 
@@ -121,7 +121,7 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 
 這個設定的所在位置位於家目錄底下的 `.local/share/kate/anonymous.katesession` 檔案，首先我們先透過 `ansible.builtin.file` 這個 Ansible 模組確保 `.local/share/kate` 這個資料夾存在，才能夠使用 `community.general.kdeconfig` 模組來建立或修改 Kate 的設定檔。
 
-要注意 `ansible.builtin.file` 模組的 `mode` 參數值因為 YAML 直譯器數值型態認定的原因只建議使用字串作為值，也就是說 `0775` 必須要用引號括住讓它被判別為字串而非十進制或八進制的整數，不然有可能會被解讀為預期外之數值。
+要注意 `ansible.builtin.file` 模組的 `mode` 參數值因為 YAML 直譯器數值型態認定的原因只建議使用字串作為值，也就是說 `0755` 必須要用引號括住讓它被判別為字串而非十進制或八進制的整數，不然有可能會被解讀為預期外之數值。
 
 ## 範例：客製 Dolphin 的工具列項目(1)
 
@@ -143,7 +143,7 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 
 ## 範例：客製 Dolphin 的工具列項目(4)
 
-接下來在這個（檢查「回到上一層目錄」工具列選項是否已經存在）這個任務中，我們使用 `community.general.xml` 模組來解析 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` XML 檔案，並用下面這個 XPath 表達式來計算「在 `gui` 元素底下 `name` 屬性值為 `mainToolBar` 的 `ToolBar` 元素底下 `name` 屬性值為 `go_up` 的 `Action` 元素」元素數量，存進這個變數中，然後在接下來的這個（新增「回到上一層目錄」工具列選項到 Dolphin 檔案管理員的主工具列）這個任務中，如果前面屬出來的數量為 `0`，就會「在 `gui` 元素底下 `name` 屬性值為 `mainToolBar` 的 `ToolBar` 元素底下 `name` 屬性值為 `go_back`的 `Action` 元素（也就是對應到這個 Dolphin 視窗中的「回上一頁」按鈕）」的後面（指：`insertafter` 參數）新增 `name` 屬性值為 `go_up` 的 `Action` 元素。
+接下來在這個（檢查「回到上一層目錄」工具列選項是否已經存在）這個任務中，我們使用 `community.general.xml` 模組來解析 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` XML 檔案，並用下面這個 XPath 表達式來計算「在 `gui` 元素底下 `name` 屬性值為 `mainToolBar` 的 `ToolBar` 元素底下 `name` 屬性值為 `go_up` 的 `Action` 元素」元素數量，存進這個變數中，然後在接下來的這個（新增「回到上一層目錄」工具列選項到 Dolphin 檔案管理員的主工具列）這個任務中，如果前面數出來的數量為 `0`，就會「在 `gui` 元素底下 `name` 屬性值為 `mainToolBar` 的 `ToolBar` 元素底下 `name` 屬性值為 `go_back`的 `Action` 元素（也就是對應到這個 Dolphin 視窗中的「回上一頁」按鈕）」的後面（指：`insertafter` 參數）新增 `name` 屬性值為 `go_up` 的 `Action` 元素。
 
 ## Live demo?
 

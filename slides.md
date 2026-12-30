@@ -72,7 +72,7 @@ cd kde-customizations-with-ansible
 
 ## 為什麼要使用 Ansible？
 
-* 維持<ruby>冪等性<rp>(</rp><rt>indepotence</rt><rp>)</rp></ruby>：同樣的操作重覆執行，結果不會改變
+* 維持<ruby>冪等性<rp>(</rp><rt>idempotence</rt><rp>)</rp></ruby>：同樣的操作重覆執行，結果不會改變
 * 高度的可移植性：同一份劇本可以在不同的環境中使用
 * 使用易讀易寫的 YAML 標記語言：降低學習成本與維護難度
 
