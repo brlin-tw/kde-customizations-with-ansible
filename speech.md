@@ -140,3 +140,7 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 ## 範例：客製 Dolphin 的工具列項目(3)
 
 下一個任務也是使用 `when` 任務屬性只在 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` 檔案不存在的時候才執行，這裡我們用 `ansible.builtin.copy` 這個模組將控制節點本地 Ansible 劇本所在目錄中 `files` 目錄底下從舊版 Dolphin 軟體獲得的 `kxmlgui5/dolphin/dolphinui.rc` 檔案上傳到受管節點的 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` 路徑，並指定其 Unix 檔案存取權限為 `0644`。
+
+## 範例：客製 Dolphin 的工具列項目(4)
+
+接下來在這個（檢查「回到上一層目錄」工具列選項是否已經存在）這個任務中，我們使用 `community.general.xml` 模組來解析 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` XML 檔案，並用下面這個 XPath 表達式來計算「在 `gui` 元素底下 `name` 屬性值為 `mainToolBar` 的 `ToolBar` 元素底下 `name` 屬性值為 `go_up` 的 `Action` 元素」元素數量，存進這個變數中，然後在接下來的這個（新增「回到上一層目錄」工具列選項到 Dolphin 檔案管理員的主工具列）這個任務中，如果前面屬出來的數量為 `0`，就會「在 `gui` 元素底下 `name` 屬性值為 `mainToolBar` 的 `ToolBar` 元素底下 `name` 屬性值為 `go_back`的 `Action` 元素（也就是對應到這個 Dolphin 視窗中的「回上一頁」按鈕）」的後面（指：`insertafter` 參數）新增 `name` 屬性值為 `go_up` 的 `Action` 元素。
