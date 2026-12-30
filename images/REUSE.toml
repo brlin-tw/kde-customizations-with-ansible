@@ -40,6 +40,8 @@ SPDX-License-Identifier = 'LicenseRef-Fair-use'
 path = [
     "ping-result*.png",
     "ping-result-failed*.png",
+    "before-applying-customization-fs8.png",
+    "after-applying-customization-fs8.png",
 ]
 SPDX-FileCopyrightText = '2026 林博仁(Buo-ren Lin) <buo.ren.lin@gmail.com>'
 SPDX-License-Identifier = 'CC-BY-SA-4.0+'

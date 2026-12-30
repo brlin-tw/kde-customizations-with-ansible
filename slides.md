@@ -423,6 +423,18 @@ ansible-playbook playbooks/apply-all-customizations.yml
 
 ---
 
+## BEFORE
+
+![套用客製化之前的樣子](images/before-applying-customization-fs8.png)
+
+---
+
+## AFTER
+
+![套用客製化之後的樣子](images/after-applying-customization-fs8.png)
+
+---
+
 ## 參考資料
 
 * [林博仁 Buo-ren Lin / OS customizations of Buo-ren Lin · GitLab](https://gitlab.com/brlin/brlin-os-customizations)  
