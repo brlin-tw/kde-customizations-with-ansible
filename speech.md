@@ -144,3 +144,13 @@ Ansible 魔法變數是 Ansible 自動提供的一些特殊變數，用來在自
 ## 範例：客製 Dolphin 的工具列項目(4)
 
 接下來在這個（檢查「回到上一層目錄」工具列選項是否已經存在）這個任務中，我們使用 `community.general.xml` 模組來解析 `~/.local/share/kxmlgui5/dolphin/dolphinui.rc` XML 檔案，並用下面這個 XPath 表達式來計算「在 `gui` 元素底下 `name` 屬性值為 `mainToolBar` 的 `ToolBar` 元素底下 `name` 屬性值為 `go_up` 的 `Action` 元素」元素數量，存進這個變數中，然後在接下來的這個（新增「回到上一層目錄」工具列選項到 Dolphin 檔案管理員的主工具列）這個任務中，如果前面屬出來的數量為 `0`，就會「在 `gui` 元素底下 `name` 屬性值為 `mainToolBar` 的 `ToolBar` 元素底下 `name` 屬性值為 `go_back`的 `Action` 元素（也就是對應到這個 Dolphin 視窗中的「回上一頁」按鈕）」的後面（指：`insertafter` 參數）新增 `name` 屬性值為 `go_up` 的 `Action` 元素。
+
+## Live demo?
+
+這邊我們有一個剛裝好 KDE 桌面環境的 Ubuntu 虛擬機，你可以看到目前這些設定都還是預設值，我們現在來演示一下這些客製化劇本的實際操作過程。
+
+在 [playbooks 資料夾](playbooks/)底下有一個[叫做 `apply-all-customizations.yml` 的 Ansible 自動化劇本](playbooks/apply-all-customizations.yml)，這個劇本會引入並執行我們剛剛所有提到的客製劇本，我們可以透過 `ansible-playbook playbooks/apply-all-customizations.yml` 這個命令來執行它。
+
+在劇本執行過程中你會看到已經有部分的客製化設定被套用了，但是有些設定需要重新啟動軟體或是重新登入 KDE 桌面環境才能生效。
+
+在重新登入 KDE 桌面環境之後，你應該要會看到所有的客製化設定都已經生效，像是 Dolphin 工具列上的「回到上一層目錄」按鈕已經出現，拖曳視窗會有「擺動視窗」的動畫效果，右上角的視窗裝飾已經變成像是 Windows 的風格，以及 Kate 編輯器側邊欄現在有「檔案系統瀏覽器」的選項。
