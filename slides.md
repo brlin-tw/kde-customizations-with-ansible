@@ -102,8 +102,8 @@ cd kde-customizations-with-ansible
 
 ## 先決條件
 
-* 安裝 Ansible
-    + `pipx install ansible`
+* 安裝 Ansible  
+  `pipx install --include-deps ansible`
 * Ansible <ruby>控制節點<rp>(</rp><rt>control node</rt><rp>)</rp></ruby>必須能連上<ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>
 * <ruby>受管節點<rp>(</rp><rt>managed node</rt><rp>)</rp></ruby>的系統管理權限？
 
